@@ -1,3 +1,20 @@
+## CIS 285 Final Project
+
+- **Author:** Muneera (`muneera-a11`)
+- **Feature:** Feature F1 — Close a group (`Close group` / `Reopen group` toggle, `Closed` status banner, and server/UI guards blocking expense creation, editing, and deletion while closed)
+- **Feature Plan:** [docs/final/feature-plan.md](docs/final/feature-plan.md)
+- **Pull Request:** https://github.com/muneera-a11/cis285-final-muneera/pulls
+
+### How to Try It
+1. Create a Codespace on `main` and wait for setup to complete.
+2. Open port `3000` from the **Ports** tab and navigate to `/groups/final-demo`.
+3. Click **Close group** to verify the closed banner appears and expense creation, editing, and deletion are disabled in both the UI and API.
+4. Click **Reopen group** to restore normal expense actions.
+
+### Credits
+Built on [Spliit](https://github.com/spliit-app/spliit), an MIT-licensed open-source expense-sharing application.
+
+---
 # CIS 285 Final Project Starter (Spliit)
 
 This repository is the **starter template** for the CIS 285 Software Engineering Tools final project at the University of Michigan–Dearborn. It contains [Spliit](https://github.com/spliit-app/spliit) (MIT License, by Sebastien Castiel and contributors), copied from upstream commit [`f293974`](https://github.com/spliit-app/spliit/commit/f293974bb3f0da063c1ced76a4abeb48eddee1e3) (Nov 12, 2026), plus a dev container set up for GitHub Codespaces.

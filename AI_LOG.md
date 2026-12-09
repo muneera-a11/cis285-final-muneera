@@ -14,3 +14,11 @@ GitHub Copilot generated `design/final/architecture.puml` (mapping the Next.js U
 
 **Summary of Output & Verification:**
 GitHub Copilot added `closedAt DateTime?` to `prisma/schema.prisma` with a new Prisma migration, implemented `groups.setClosed` and backend guards in `src/lib/api.ts` and `src/trpc/routers/groups/`, updated the group header and expense UI components plus all 38 files in `messages/` to show a closed banner and disable expense mutations while closed, and added test coverage in `src/lib/api.test.ts` and `e2e/expense-edit-delete.spec.ts`. Verified via `npm run check-types`, 32 passing unit tests, Prettier formatting, JSON locale validation, and Playwright test discovery.
+
+## Step 2B & Step 3 — Feature Plan, Sequence Diagram, Demo Seed & README
+
+**Prompt:**
+> Generate `design/final/sequence.puml`, `docs/final/feature-plan.md` (with existing system explanations, request trace, affected files, FR-01–FR-04, NFR-01, design, AI plan review, and Test results table), and an idempotent `seed:demo` script in `package.json` creating group `final-demo` with 3 participants and sample expenses. Verify via `npm run seed:demo`, `npm test`, and `npm run check-types`.
+
+**Summary of Output & Verification:**
+GitHub Copilot created `design/final/sequence.puml`, wrote the complete feature specification and `Test results` table in `docs/final/feature-plan.md`, and added an idempotent `seed:demo` script (`prisma/seedDemo.ts`) hooked into the existing Codespace setup flow for `/groups/final-demo`. Verified `npm run seed:demo`, all 42 Jest test suites (520 tests), and `npm run check-types` pass, and added the `CIS 285 Final Project` section to `README.md`.

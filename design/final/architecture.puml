@@ -19,6 +19,7 @@ package "tRPC API layer" {
   component "Groups router\nsrc/trpc/routers/groups/index.ts" as GroupsRouter
   component "Group expenses router\nsrc/trpc/routers/groups/expenses/index.ts" as ExpenseRouter
   component "Create expense procedure\nsrc/trpc/routers/groups/expenses/create.procedure.ts" as CreateProcedure
+  component "Set closed procedure\nsrc/trpc/routers/groups/setClosed.procedure.ts" as SetClosedProcedure
 }
 
 package "Shared server and validation logic\nsrc/lib/" {
@@ -39,9 +40,11 @@ TRPCEndpoint --> AppRouter : dispatches request
 AppRouter --> GroupsRouter : groups
 GroupsRouter --> ExpenseRouter : expenses
 ExpenseRouter --> CreateProcedure : create mutation
+GroupsRouter --> SetClosedProcedure : setClosed mutation
 ExpenseUI --> Schemas : client-side form validation
 CreateProcedure --> Schemas : server-side input validation
 CreateProcedure --> API : calls createExpense()
+SetClosedProcedure --> API : calls setGroupClosed()
 API --> PrismaClient : database operations
 PrismaClient --> PostgreSQL : Prisma PostgreSQL adapter
 @enduml

@@ -12,6 +12,7 @@ class Group {
   currencyCode: String?
   createdAt: DateTime
   deleteAt: DateTime?
+  closedAt: DateTime?
 }
 
 class Participant {
