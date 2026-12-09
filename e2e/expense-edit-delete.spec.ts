@@ -129,7 +129,11 @@ test('closing a group disables expense actions until it is reopened', async ({
   await expect(
     page.getByRole('button', { name: 'Create', exact: true }),
   ).toBeDisabled()
-  await expect(page.locator('input[name="title"]')).toBeDisabled()
+  await expect(page.getByTestId('expense-fields')).toHaveAttribute(
+    'aria-disabled',
+    'true',
+  )
+  await expect(page.getByTestId('expense-fields')).toHaveAttribute('inert', '')
 
   await page.goto(`/groups/${groupId}/expenses/${expenseId}/edit`)
   await expect(

@@ -632,8 +632,11 @@ export function ExpenseForm({
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(submit)}>
-        <fieldset disabled={isReadOnly} className="contents">
-        <Card>
+        <Card
+          inert={isReadOnly}
+          aria-disabled={isReadOnly}
+          data-testid="expense-fields"
+        >
           <CardHeader>
             <CardTitle>
               {t(`${sExpense}.${isCreate ? 'create' : 'edit'}`)}
@@ -1463,7 +1466,7 @@ export function ExpenseForm({
         </Card>
 
         {runtimeFeatureFlags.enableExpenseDocuments && (
-          <Card className="mt-4">
+          <Card className="mt-4" inert={isReadOnly} aria-disabled={isReadOnly}>
             <CardHeader>
               <CardTitle className="flex justify-between">
                 <span>{t('attachDocuments')}</span>
@@ -1493,19 +1496,18 @@ export function ExpenseForm({
           </Card>
         )}
 
-        </fieldset>
-
         <div className="flex flex-col sm:flex-row mt-4 gap-2">
-          <fieldset disabled={isReadOnly} className="contents">
           <SubmitButton
             className="w-full sm:w-auto"
             loadingContent={t(isCreate ? 'creating' : 'saving')}
+            disabled={isReadOnly}
           >
             <Save className="w-4 h-4 mr-2" />
             {t(isCreate ? 'create' : 'save')}
           </SubmitButton>
           {!isCreate && onDelete && (
             <DeletePopup
+              disabled={isReadOnly}
               onDelete={async () => {
                 sendEvent(
                   { event: 'expense: delete', props: {} },
@@ -1515,7 +1517,6 @@ export function ExpenseForm({
               }}
             ></DeletePopup>
           )}
-          </fieldset>
           <Button variant="ghost" className="w-full sm:w-auto" asChild>
             <Link href={`/groups/${group.id}`}>{t('cancel')}</Link>
           </Button>
