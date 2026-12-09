@@ -1,0 +1,47 @@
+@startuml architecture
+title Spliit application architecture
+left to right direction
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+
+actor Browser
+
+package "Next.js application" {
+  component "Pages and route components\nsrc/app/" as App
+  component "Page-level expense UI\nsrc/app/groups/[groupId]/expenses/\ncreate/page.tsx\ncreate-expense-form.tsx\nexpense-form.tsx" as ExpenseUI
+  component "Reusable React components\nsrc/components/" as Components
+  component "tRPC React client\nsrc/trpc/client.tsx" as TRPCClient
+  component "tRPC HTTP endpoint\nsrc/app/api/trpc/[trpc]/route.ts" as TRPCEndpoint
+}
+
+package "tRPC API layer" {
+  component "Root router\nsrc/trpc/routers/_app.ts" as AppRouter
+  component "Groups router\nsrc/trpc/routers/groups/index.ts" as GroupsRouter
+  component "Group expenses router\nsrc/trpc/routers/groups/expenses/index.ts" as ExpenseRouter
+  component "Create expense procedure\nsrc/trpc/routers/groups/expenses/create.procedure.ts" as CreateProcedure
+}
+
+package "Shared server and validation logic\nsrc/lib/" {
+  component "Zod schemas\nschemas.ts" as Schemas
+  component "Application logic\napi.ts" as API
+  component "Prisma client setup\nprisma.ts" as PrismaClient
+}
+
+database "PostgreSQL" as PostgreSQL
+
+Browser --> App : loads pages / interacts
+App --> ExpenseUI : renders expense route
+App --> Components : renders shared UI
+ExpenseUI --> Components : uses form controls
+ExpenseUI --> TRPCClient : queries and mutations
+TRPCClient --> TRPCEndpoint : HTTP /api/trpc
+TRPCEndpoint --> AppRouter : dispatches request
+AppRouter --> GroupsRouter : groups
+GroupsRouter --> ExpenseRouter : expenses
+ExpenseRouter --> CreateProcedure : create mutation
+ExpenseUI --> Schemas : client-side form validation
+CreateProcedure --> Schemas : server-side input validation
+CreateProcedure --> API : calls createExpense()
+API --> PrismaClient : database operations
+PrismaClient --> PostgreSQL : Prisma PostgreSQL adapter
+@enduml

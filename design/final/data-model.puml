@@ -1,0 +1,120 @@
+@startuml data-model
+title Prisma data model
+hide methods
+skinparam classAttributeIconSize 0
+
+
+class Group {
+  id: String <<PK>>
+  name: String
+  information: String?
+  currency: String
+  currencyCode: String?
+  createdAt: DateTime
+  deleteAt: DateTime?
+}
+
+class Participant {
+  id: String <<PK>>
+  name: String
+  groupId: String <<FK>>
+}
+
+class Expense {
+  id: String <<PK>>
+  groupId: String <<FK>>
+  expenseDate: DateTime
+  title: String
+  categoryId: Int <<FK>>
+  amount: Int
+  originalAmount: Int?
+  originalCurrency: String?
+  conversionRate: Decimal?
+  paidById: String <<FK>>
+  isReimbursement: Boolean
+  splitMode: SplitMode
+  createdAt: DateTime
+  notes: String?
+  recurrenceRule: RecurrenceRule?
+  recurringExpenseLinkId: String?
+}
+
+class ExpensePaidFor {
+  expenseId: String <<PK, FK>>
+  participantId: String <<PK, FK>>
+  shares: Int
+}
+
+class Category {
+  id: Int <<PK>>
+  grouping: String
+  name: String
+}
+
+class ExpenseDocument {
+  id: String <<PK>>
+  url: String
+  width: Int
+  height: Int
+  expenseId: String? <<FK>>
+}
+
+class RecurringExpenseLink {
+  id: String <<PK>>
+  groupId: String
+  currentFrameExpenseId: String <<FK, unique>>
+  nextExpenseCreatedAt: DateTime?
+  nextExpenseDate: DateTime
+  anchorDay: Int?
+}
+
+class Activity {
+  id: String <<PK>>
+  groupId: String <<FK>>
+  time: DateTime
+  activityType: ActivityType
+  participantId: String?
+  expenseId: String?
+  data: String?
+}
+
+enum SplitMode {
+  EVENLY
+  BY_SHARES
+  BY_PERCENTAGE
+  BY_AMOUNT
+}
+
+enum RecurrenceRule {
+  NONE
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+
+enum ActivityType {
+  UPDATE_GROUP
+  CREATE_EXPENSE
+  UPDATE_EXPENSE
+  DELETE_EXPENSE
+  SCHEDULE_GROUP_DELETION
+  RESTORE_GROUP
+}
+
+Group "1" -- "0..*" Participant : participants
+Group "1" -- "0..*" Expense : expenses
+Group "1" -- "0..*" Activity : activities
+Participant "1" -- "0..*" Expense : paidBy
+Expense "1" -- "0..*" ExpensePaidFor : paidFor
+Participant "1" -- "0..*" ExpensePaidFor : participant
+Category "0..1" -- "0..*" Expense : category
+Expense "0..1" -- "0..*" ExpenseDocument : documents
+Expense "1" -- "0..1" RecurringExpenseLink : currentFrameExpense
+
+note right of ExpensePaidFor
+  Join model for the many-to-many
+  Expense / Participant "paid for" relation.
+  Composite primary key: (expenseId, participantId).
+end note
+@enduml
