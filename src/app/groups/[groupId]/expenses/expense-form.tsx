@@ -174,6 +174,7 @@ export function ExpenseForm({
   categories,
   expense,
   expenseId,
+  isReadOnly = false,
   onSubmit,
   onDelete,
   runtimeFeatureFlags,
@@ -186,6 +187,7 @@ export function ExpenseForm({
    * it; when editing, `expense.id` is used instead.
    */
   expenseId?: string
+  isReadOnly?: boolean
   onSubmit: (value: ExpenseFormValues, participantId?: string) => Promise<void>
   onDelete?: (participantId?: string) => Promise<void>
   runtimeFeatureFlags: RuntimeFeatureFlags
@@ -316,6 +318,8 @@ export function ExpenseForm({
   const sendEvent = useAnalytics()
 
   const submit = async (values: ExpenseFormValues) => {
+    if (isReadOnly) return
+
     sendEvent(
       { event: expense ? 'expense: update' : 'expense: create', props: {} },
       `/groups/${group.id}/expenses`,
@@ -628,6 +632,7 @@ export function ExpenseForm({
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(submit)}>
+        <fieldset disabled={isReadOnly} className="contents">
         <Card>
           <CardHeader>
             <CardTitle>
@@ -1488,7 +1493,10 @@ export function ExpenseForm({
           </Card>
         )}
 
+        </fieldset>
+
         <div className="flex flex-col sm:flex-row mt-4 gap-2">
+          <fieldset disabled={isReadOnly} className="contents">
           <SubmitButton
             className="w-full sm:w-auto"
             loadingContent={t(isCreate ? 'creating' : 'saving')}
@@ -1507,6 +1515,7 @@ export function ExpenseForm({
               }}
             ></DeletePopup>
           )}
+          </fieldset>
           <Button variant="ghost" className="w-full sm:w-auto" asChild>
             <Link href={`/groups/${group.id}`}>{t('cancel')}</Link>
           </Button>

@@ -49,6 +49,10 @@
     "notInvolved": "أنت غير مشارك"
   },
   "Groups": {
+    "closedBanner": "المجموعة مغلقة",
+    "closeGroup": "إغلاق المجموعة",
+    "reopenGroup": "إعادة فتح المجموعة",
+    "groupStatusError": "تعذر تحديث حالة المجموعة.",
     "myGroups": "مجموعاتي",
     "create": "إنشاء",
     "loadingRecent": "جاري تحميل المجموعات الأخيرة…",

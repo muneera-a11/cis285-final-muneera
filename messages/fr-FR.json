@@ -50,6 +50,10 @@
     "notInvolved": "Vous n'êtes pas concerné"
   },
   "Groups": {
+    "closedBanner": "Le groupe est fermé",
+    "closeGroup": "Fermer le groupe",
+    "reopenGroup": "Rouvrir le groupe",
+    "groupStatusError": "Impossible de mettre à jour le statut du groupe.",
     "myGroups": "Mes groupes",
     "create": "Créer",
     "loadingRecent": "Chargement des groupes récents…",

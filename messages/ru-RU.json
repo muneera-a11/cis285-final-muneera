@@ -49,6 +49,10 @@
     "everyone": "все"
   },
   "Groups": {
+    "closedBanner": "Группа закрыта",
+    "closeGroup": "Закрыть группу",
+    "reopenGroup": "Открыть группу снова",
+    "groupStatusError": "Не удалось обновить состояние группы.",
     "myGroups": "Мои группы",
     "create": "Создать",
     "loadingRecent": "Загрузка недавних групп…",

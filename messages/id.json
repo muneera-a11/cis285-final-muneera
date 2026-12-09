@@ -49,6 +49,10 @@
     "notInvolved": "Anda tidak terlibat"
   },
   "Groups": {
+    "closedBanner": "Grup ditutup",
+    "closeGroup": "Tutup grup",
+    "reopenGroup": "Buka kembali grup",
+    "groupStatusError": "Status grup tidak dapat diperbarui.",
     "myGroups": "Grup saya",
     "create": "Buat",
     "loadingRecent": "Memuat grup terbaru…",

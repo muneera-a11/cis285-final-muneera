@@ -50,6 +50,10 @@
     "notInvolved": "Non estás incluido"
   },
   "Groups": {
+    "closedBanner": "O grupo está pechado",
+    "closeGroup": "Pechar o grupo",
+    "reopenGroup": "Reabrir o grupo",
+    "groupStatusError": "Non se puido actualizar o estado do grupo.",
     "myGroups": "Os meus grupos",
     "create": "Crear",
     "createGroup": "Crear grupo",

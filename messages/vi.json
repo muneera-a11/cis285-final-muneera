@@ -49,6 +49,10 @@
     "notInvolved": "Bạn chưa tham gia"
   },
   "Groups": {
+    "closedBanner": "Nhóm đã đóng",
+    "closeGroup": "Đóng nhóm",
+    "reopenGroup": "Mở lại nhóm",
+    "groupStatusError": "Không thể cập nhật trạng thái nhóm.",
     "myGroups": "Nhóm của tôi",
     "create": "Tạo",
     "loadingRecent": "Đang tải các nhóm gần đây…",

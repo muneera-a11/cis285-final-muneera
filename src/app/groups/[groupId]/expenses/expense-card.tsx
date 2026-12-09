@@ -51,6 +51,7 @@ type Props = {
   currency: Currency
   groupId: string
   participantCount: number
+  isReadOnly: boolean
 }
 
 export function ExpenseCard({
@@ -58,6 +59,7 @@ export function ExpenseCard({
   currency,
   groupId,
   participantCount,
+  isReadOnly,
 }: Props) {
   const router = useRouter()
   const locale = useLocale() as Locale
@@ -79,12 +81,18 @@ export function ExpenseCard({
       data-testid="expense-card"
       data-expense-id={expense.id}
       className={cn(
-        'flex justify-between sm:mx-6 px-4 sm:rounded-lg sm:pr-2 sm:pl-4 py-4 text-sm cursor-pointer hover:bg-accent gap-1 items-stretch',
+        'flex justify-between sm:mx-6 px-4 sm:rounded-lg sm:pr-2 sm:pl-4 py-4 text-sm gap-1 items-stretch',
+        !isReadOnly && 'cursor-pointer hover:bg-accent',
         expense.isReimbursement && 'italic',
       )}
-      onClick={() => {
-        router.push(`/groups/${groupId}/expenses/${expense.id}/edit`)
-      }}
+      aria-disabled={isReadOnly}
+      onClick={
+        isReadOnly
+          ? undefined
+          : () => {
+              router.push(`/groups/${groupId}/expenses/${expense.id}/edit`)
+            }
+      }
     >
       <CategoryIcon
         category={expense.category}
@@ -122,16 +130,18 @@ export function ExpenseCard({
           {formatDateOnly(expense.expenseDate, locale, { dateStyle: 'medium' })}
         </div>
       </div>
-      <Button
-        size="icon"
-        variant="link"
-        className="self-center hidden sm:flex"
-        asChild
-      >
-        <Link href={`/groups/${groupId}/expenses/${expense.id}/edit`}>
-          <ChevronRight className="w-4 h-4" />
-        </Link>
-      </Button>
+      {!isReadOnly && (
+        <Button
+          size="icon"
+          variant="link"
+          className="self-center hidden sm:flex"
+          asChild
+        >
+          <Link href={`/groups/${groupId}/expenses/${expense.id}/edit`}>
+            <ChevronRight className="w-4 h-4" />
+          </Link>
+        </Button>
+      )}
     </div>
   )
 }

@@ -49,6 +49,10 @@
     "notInvolved": "Sètz pas concernit"
   },
   "Groups": {
+    "closedBanner": "Lo grop es barrat",
+    "closeGroup": "Barrar lo grop",
+    "reopenGroup": "Tornar dobrir lo grop",
+    "groupStatusError": "Impossible d’actualizar l’estat del grop.",
     "myGroups": "Mos grops",
     "create": "Crear",
     "loadingRecent": "Cargament dels grops recents…",

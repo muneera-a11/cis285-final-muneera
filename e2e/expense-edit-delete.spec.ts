@@ -89,3 +89,63 @@ test('deletes an expense and clears the balances', async ({ page }) => {
   await expectBalance(page, 'Carol', 0)
   await expect(page.getByText(/doesn.t need any reimbursement/)).toBeVisible()
 })
+
+test('closing a group disables expense actions until it is reopened', async ({
+  page,
+}) => {
+  const groupId = await createGroup(page, {
+    name: `E2E Closed ${uniqueSuffix()}`,
+    participants: ['Alice', 'Bob'],
+  })
+
+  await addExpense(page, groupId, {
+    title: 'Closed group expense',
+    amount: '24',
+    paidBy: 'Alice',
+  })
+
+  const expenseCard = page
+    .getByTestId('expense-card')
+    .filter({ hasText: 'Closed group expense' })
+  const expenseId = await expenseCard.getAttribute('data-expense-id')
+  if (!expenseId) throw new Error('Could not read the expense id')
+
+  await page.getByTestId('toggle-group-closed').click()
+  await expect(page.getByTestId('closed-group-banner')).toContainText(
+    'Group is closed',
+  )
+  await expect(page.getByTestId('toggle-group-closed')).toHaveText(
+    'Reopen group',
+  )
+  await expect(page.getByTestId('create-expense-button')).toBeDisabled()
+
+  const receiptButton = page.getByTestId('create-from-receipt-button')
+  if (await receiptButton.count()) await expect(receiptButton).toBeDisabled()
+
+  await expenseCard.click()
+  await expect(page).toHaveURL(EXPENSES_URL)
+
+  await page.goto(`/groups/${groupId}/expenses/create`)
+  await expect(
+    page.getByRole('button', { name: 'Create', exact: true }),
+  ).toBeDisabled()
+  await expect(page.locator('input[name="title"]')).toBeDisabled()
+
+  await page.goto(`/groups/${groupId}/expenses/${expenseId}/edit`)
+  await expect(
+    page.getByRole('button', { name: 'Save', exact: true }),
+  ).toBeDisabled()
+  await expect(
+    page.getByRole('button', { name: 'Delete', exact: true }),
+  ).toBeDisabled()
+
+  await page.getByTestId('toggle-group-closed').click()
+  await expect(page.getByTestId('closed-group-banner')).toHaveCount(0)
+  await expect(page.getByTestId('toggle-group-closed')).toHaveText(
+    'Close group',
+  )
+  await page.goto(`/groups/${groupId}/expenses`)
+  await expect(page.getByTestId('create-expense-button')).toBeEnabled()
+  await expenseCard.click()
+  await expect(page).toHaveURL(/\/expenses\/[^/]+\/edit$/)
+})

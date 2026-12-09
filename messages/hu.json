@@ -49,6 +49,10 @@
     "receivedBy": "Fogadta: <strong>{paidBy}</strong>, nekik: <paidFor></paidFor>"
   },
   "Groups": {
+    "closedBanner": "A csoport le van zárva",
+    "closeGroup": "Csoport lezárása",
+    "reopenGroup": "Csoport újbóli megnyitása",
+    "groupStatusError": "Nem sikerült frissíteni a csoport állapotát.",
     "myGroups": "Saját csoportok",
     "create": "Új csoport",
     "loadingRecent": "Legutóbbi csoportok betöltése…",

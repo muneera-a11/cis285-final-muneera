@@ -50,6 +50,10 @@
     "notInvolved": "Nie je to tvoja vec"
   },
   "Groups": {
+    "closedBanner": "Skupina je zatvorená",
+    "closeGroup": "Zatvoriť skupinu",
+    "reopenGroup": "Znova otvoriť skupinu",
+    "groupStatusError": "Stav skupiny sa nepodarilo aktualizovať.",
     "myGroups": "Moje skupiny",
     "create": "Vytvor",
     "loadingRecent": "Načítavanie posledných skupín…",

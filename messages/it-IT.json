@@ -50,6 +50,10 @@
     "everyone": "tutti"
   },
   "Groups": {
+    "closedBanner": "Il gruppo è chiuso",
+    "closeGroup": "Chiudi gruppo",
+    "reopenGroup": "Riapri gruppo",
+    "groupStatusError": "Impossibile aggiornare lo stato del gruppo.",
     "myGroups": "I miei gruppi",
     "create": "Crea",
     "loadingRecent": "Caricamento gruppi recenti…",

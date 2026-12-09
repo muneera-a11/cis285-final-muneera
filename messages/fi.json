@@ -46,6 +46,10 @@
     "yourBalance": "Saldosi:"
   },
   "Groups": {
+    "closedBanner": "Ryhmä on suljettu",
+    "closeGroup": "Sulje ryhmä",
+    "reopenGroup": "Avaa ryhmä uudelleen",
+    "groupStatusError": "Ryhmän tilan päivittäminen epäonnistui.",
     "myGroups": "Omat ryhmät",
     "create": "Luo ryhmä",
     "loadingRecent": "Ladataan äskettäisiä ryhmiä…",

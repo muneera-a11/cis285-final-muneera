@@ -49,6 +49,10 @@
     "notInvolved": "Ez duzu parte hartzen"
   },
   "Groups": {
+    "closedBanner": "Taldea itxita dago",
+    "closeGroup": "Itxi taldea",
+    "reopenGroup": "Ireki taldea berriro",
+    "groupStatusError": "Ezin izan da taldearen egoera eguneratu.",
     "myGroups": "Nire taldeak",
     "create": "Sortu",
     "loadingRecent": "Azken taldeak kargatzen…",

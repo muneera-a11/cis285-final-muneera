@@ -57,6 +57,10 @@
     "notInvolved": "You are not involved"
   },
   "Groups": {
+    "closedBanner": "Group is closed",
+    "closeGroup": "Close group",
+    "reopenGroup": "Reopen group",
+    "groupStatusError": "Could not update group status.",
     "myGroups": "My groups",
     "create": "Create",
     "createGroup": "Create group",

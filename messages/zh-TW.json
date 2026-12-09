@@ -49,6 +49,10 @@
     "notInvolved": "不包含你"
   },
   "Groups": {
+    "closedBanner": "群組已關閉",
+    "closeGroup": "關閉群組",
+    "reopenGroup": "重新開啟群組",
+    "groupStatusError": "無法更新群組狀態。",
     "myGroups": "我的群組",
     "create": "建立",
     "loadingRecent": "讀取最近的群組……",
