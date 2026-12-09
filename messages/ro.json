@@ -46,6 +46,10 @@
     "yourBalance": "Soldul tău:"
   },
   "Groups": {
+    "closedBanner": "Grupul este închis",
+    "closeGroup": "Închide grupul",
+    "reopenGroup": "Redeschide grupul",
+    "groupStatusError": "Starea grupului nu a putut fi actualizată.",
     "myGroups": "Grupurile mele",
     "create": "Adaugă",
     "loadingRecent": "Se încarcă ultimele tale grupuri…",

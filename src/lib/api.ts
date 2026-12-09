@@ -8,6 +8,7 @@ import { prisma } from '@/lib/prisma'
 import { randomId } from '@/lib/random'
 import { nextRecurringDate, usesAnchorDay } from '@/lib/recurrence'
 import { ExpenseFormValues, GroupFormValues } from '@/lib/schemas'
+import { TRPCError } from '@trpc/server'
 
 // Re-exported for backwards compatibility with existing server-side importers.
 export { randomId }
@@ -44,6 +45,7 @@ export async function createExpense(
 ): Promise<Expense> {
   const group = await getGroup(groupId)
   if (!group) throw new Error(`Invalid group ID: ${groupId}`)
+  assertGroupIsOpen(group, 'create')
 
   for (const participant of [
     expenseFormValues.paidBy,
@@ -117,6 +119,10 @@ export async function deleteExpense(
   expenseId: string,
   participantId?: string,
 ) {
+  const group = await getGroup(groupId)
+  if (!group) throw new Error(`Invalid group ID: ${groupId}`)
+  assertGroupIsOpen(group, 'delete')
+
   const existingExpense = await getExpense(groupId, expenseId)
   await logActivity(groupId, ActivityType.DELETE_EXPENSE, {
     participantId,
@@ -216,6 +222,7 @@ export async function updateExpense(
 ) {
   const group = await getGroup(groupId)
   if (!group) throw new Error(`Invalid group ID: ${groupId}`)
+  assertGroupIsOpen(group, 'update')
 
   const existingExpense = await getExpense(groupId, expenseId)
   if (!existingExpense) throw new Error(`Invalid expense ID: ${expenseId}`)
@@ -396,6 +403,25 @@ export async function updateGroup(
   })
 }
 
+export async function setGroupClosed(
+  groupId: string,
+  closed: boolean,
+  participantId?: string,
+) {
+  const group = await getGroup(groupId)
+  if (!group) throw new Error(`Invalid group ID: ${groupId}`)
+
+  if (Boolean(group.closedAt) === closed) return group
+
+  const updatedGroup = await prisma.group.update({
+    where: { id: groupId },
+    data: { closedAt: closed ? new Date() : null },
+  })
+
+  await logActivity(groupId, ActivityType.UPDATE_GROUP, { participantId })
+  return updatedGroup
+}
+
 export async function getGroup(groupId: string) {
   return prisma.group.findUnique({
     where: { id: groupId },
@@ -545,6 +571,13 @@ export async function logActivity(
 }
 
 async function createRecurringExpenses() {
+  const openGroups = await prisma.group.findMany({
+    where: { closedAt: null },
+    select: { id: true },
+  })
+  const openGroupIds = new Set(openGroups.map((group) => group.id))
+  if (openGroupIds.size === 0) return
+
   const localDate = new Date() // Current local date
   const utcDateFromLocal = new Date(
     Date.UTC(
@@ -560,6 +593,7 @@ async function createRecurringExpenses() {
   const recurringExpenseLinksWithExpensesToCreate =
     await prisma.recurringExpenseLink.findMany({
       where: {
+        groupId: { in: [...openGroupIds] },
         nextExpenseCreatedAt: null,
         nextExpenseDate: {
           lte: utcDateFromLocal,
@@ -691,6 +725,18 @@ async function createRecurringExpenses() {
       currentReccuringExpenseLinkId = newRecurringExpenseLinkId
       newExpenseDate = newRecurringExpenseNextExpenseDate
     }
+  }
+}
+
+function assertGroupIsOpen(
+  group: { closedAt: Date | null },
+  operation: 'create' | 'update' | 'delete',
+) {
+  if (group.closedAt != null) {
+    throw new TRPCError({
+      code: 'PRECONDITION_FAILED',
+      message: `Cannot ${operation} expenses in a closed group.`,
+    })
   }
 }
 

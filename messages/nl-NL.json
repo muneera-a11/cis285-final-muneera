@@ -49,6 +49,10 @@
     "notInvolved": "Je bent hier niet bij betrokken"
   },
   "Groups": {
+    "closedBanner": "De groep is gesloten",
+    "closeGroup": "Groep sluiten",
+    "reopenGroup": "Groep opnieuw openen",
+    "groupStatusError": "De groepsstatus kon niet worden bijgewerkt.",
     "myGroups": "Mijn groepen",
     "create": "Maak",
     "loadingRecent": "Recente groepen laden…",

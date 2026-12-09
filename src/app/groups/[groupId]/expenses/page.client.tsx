@@ -24,7 +24,8 @@ export default function GroupExpensesPageClient({
   enableReceiptExtract: boolean
 }) {
   const t = useTranslations('Expenses')
-  const { groupId } = useCurrentGroup()
+  const { groupId, group } = useCurrentGroup()
+  const isGroupClosed = !group || group.closedAt !== null
 
   return (
     <>
@@ -38,14 +39,31 @@ export default function GroupExpensesPageClient({
           <CardHeader className="p-4 sm:p-6 flex flex-row space-y-0 gap-2">
             <ExportButton groupId={groupId} />
             {enableReceiptExtract && <CreateFromReceiptButton />}
-            <Button asChild size="icon">
-              <Link
-                href={`/groups/${groupId}/expenses/create`}
+            {isGroupClosed ? (
+              <Button
+                size="icon"
                 title={t('create')}
+                aria-label={t('create')}
+                data-testid="create-expense-button"
+                disabled
               >
                 <Plus className="w-4 h-4" />
-              </Link>
-            </Button>
+              </Button>
+            ) : (
+              <Button
+                asChild
+                size="icon"
+                title={t('create')}
+                data-testid="create-expense-button"
+              >
+                <Link
+                  href={`/groups/${groupId}/expenses/create`}
+                  aria-label={t('create')}
+                >
+                  <Plus className="w-4 h-4" />
+                </Link>
+              </Button>
+            )}
           </CardHeader>
         </div>
 

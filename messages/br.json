@@ -222,6 +222,10 @@
     "notInvolved": "Ne gemerit ket perzh"
   },
   "Groups": {
+    "closedBanner": "Ar strollad zo serret",
+    "closeGroup": "Serriñ ar strollad",
+    "reopenGroup": "Digeriñ ar strollad en-dro",
+    "groupStatusError": "N’haller ket hizivaat stad ar strollad.",
     "retry": "Klask en-dro",
     "AddByURL": {
       "error": "Hopala, n'omp ket evit kavout ar strollad gant an URL ho peus roet…",

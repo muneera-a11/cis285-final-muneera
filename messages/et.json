@@ -50,6 +50,10 @@
     "notInvolved": "Sa ei ole seotud"
   },
   "Groups": {
+    "closedBanner": "Grupp on suletud",
+    "closeGroup": "Sulge grupp",
+    "reopenGroup": "Ava grupp uuesti",
+    "groupStatusError": "Grupi oleku värskendamine ebaõnnestus.",
     "myGroups": "Minu grupid",
     "create": "Loo",
     "loadingRecent": "Hiljutiste gruppide laadimine…",

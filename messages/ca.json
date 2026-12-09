@@ -50,6 +50,10 @@
     "notInvolved": "No t'afecta"
   },
   "Groups": {
+    "closedBanner": "El grup està tancat",
+    "closeGroup": "Tanca el grup",
+    "reopenGroup": "Torna a obrir el grup",
+    "groupStatusError": "No s’ha pogut actualitzar l’estat del grup.",
     "myGroups": "Els meus grups",
     "create": "Crea",
     "loadingRecent": "S'estan carregant els grups recents…",

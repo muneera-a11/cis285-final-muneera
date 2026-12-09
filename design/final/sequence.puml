@@ -1,0 +1,51 @@
+@startuml feature-f1-close-group
+title Feature F1 - close group and reject expense creation
+autonumber
+
+actor User
+participant "Group UI\nGroupHeader" as UI
+participant "tRPC client" as Client
+participant "tRPC HTTP endpoint" as Endpoint
+participant "groups.setClosed\nprocedure" as SetClosed
+participant "groups.expenses.create\nprocedure" as CreateProcedure
+participant "Shared API\nsrc/lib/api.ts" as API
+database "Prisma / PostgreSQL" as DB
+
+== Close the group ==
+User -> UI: Click "Close group"
+UI -> Client: mutate({ groupId, closed: true, participantId })
+Client -> Endpoint: POST groups.setClosed
+Endpoint -> SetClosed: validate input and invoke procedure
+SetClosed -> API: setGroupClosed(groupId, true, participantId)
+API -> DB: findUnique Group with participants
+DB --> API: Group(closedAt = null)
+API -> DB: update Group.closedAt = now()
+DB --> API: updated Group
+API -> DB: create Activity(UPDATE_GROUP)
+DB --> API: Activity created
+API --> SetClosed: updated Group
+SetClosed --> Endpoint: { closedAt }
+Endpoint --> Client: mutation result
+Client --> UI: success
+UI -> Client: invalidate groups.get and activities
+Client --> UI: refetched Group(closedAt != null)
+UI -> UI: show closed banner and "Reopen group"
+
+== Reject expense creation for the closed group ==
+User -> UI: Try create through a stale/direct client
+UI -> Client: mutate({ groupId, expenseFormValues })
+Client -> Endpoint: POST groups.expenses.create
+Endpoint -> CreateProcedure: validate input and invoke procedure
+CreateProcedure -> API: createExpense(values, groupId, participantId)
+API -> DB: findUnique Group with participants
+DB --> API: Group(closedAt != null)
+API -> API: assertGroupIsOpen(group, "create")
+API --> CreateProcedure: throw PRECONDITION_FAILED\n"Cannot create expenses in a closed group."
+CreateProcedure --> Endpoint: propagate TRPCError
+Endpoint --> Client: serialized tRPC error
+Client --> UI: mutation rejected; no expense is created
+note over API,DB
+The guard runs before activity logging or Expense.create.
+Update and delete use the same guard before writing.
+end note
+@enduml

@@ -49,6 +49,10 @@
     "notInvolved": "あなたは関係していません"
   },
   "Groups": {
+    "closedBanner": "グループは閉鎖されています",
+    "closeGroup": "グループを閉鎖",
+    "reopenGroup": "グループを再開",
+    "groupStatusError": "グループの状態を更新できませんでした。",
     "myGroups": "マイグループ",
     "create": "作成",
     "loadingRecent": "最近のグループをロード中…",

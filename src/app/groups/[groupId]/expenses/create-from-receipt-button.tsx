@@ -47,6 +47,8 @@ const MAX_FILE_SIZE = 5 * 1024 ** 2
 export function CreateFromReceiptButton() {
   const t = useTranslations('CreateFromReceipt')
   const isDesktop = useMediaQuery('(min-width: 640px)')
+  const { group } = useCurrentGroup()
+  const isDisabled = !group || group.closedAt !== null
 
   const DialogOrDrawer = isDesktop
     ? CreateFromReceiptDialog
@@ -59,6 +61,8 @@ export function CreateFromReceiptButton() {
           size="icon"
           variant="secondary"
           title={t('Dialog.triggerTitle')}
+          data-testid="create-from-receipt-button"
+          disabled={isDisabled}
         >
           <Receipt className="w-4 h-4" />
         </Button>

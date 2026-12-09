@@ -49,6 +49,10 @@
     "notInvolved": "您无需支付"
   },
   "Groups": {
+    "closedBanner": "群组已关闭",
+    "closeGroup": "关闭群组",
+    "reopenGroup": "重新打开群组",
+    "groupStatusError": "无法更新群组状态。",
     "myGroups": "我的群组",
     "create": "创建",
     "loadingRecent": "加载最近的群组……",

@@ -14,6 +14,7 @@ import { ChevronRight } from 'lucide-react'
 import { useLocale } from 'next-intl'
 import Link from 'next/link'
 import { ReactNode } from 'react'
+import { useCurrentGroup } from '../current-group-context'
 
 export type DialogExpense = {
   id: string
@@ -52,6 +53,8 @@ export function ExpensesDialog({
   isLoading,
 }: Props) {
   const locale = useLocale()
+  const { group } = useCurrentGroup()
+  const canEditExpenses = Boolean(group && group.closedAt === null)
 
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
@@ -73,25 +76,27 @@ export function ExpensesDialog({
             <ul className="divide-y">
               {expenses.map((expense) => (
                 <li key={expense.id}>
-                  <Link
-                    href={`/groups/${groupId}/expenses/${expense.id}/edit`}
-                    className="flex items-center justify-between gap-2 px-6 py-3 text-sm hover:bg-accent"
-                  >
-                    <div className="min-w-0">
-                      <div className="truncate">{expense.title}</div>
-                      <div className="text-xs text-muted-foreground">
-                        {formatDateOnly(expense.expenseDate, locale, {
-                          dateStyle: 'medium',
-                        })}
-                      </div>
+                  {canEditExpenses ? (
+                    <Link
+                      href={`/groups/${groupId}/expenses/${expense.id}/edit`}
+                      className="flex items-center justify-between gap-2 px-6 py-3 text-sm hover:bg-accent"
+                    >
+                      <ExpenseSummary
+                        expense={expense}
+                        locale={locale}
+                        currency={currency}
+                        showChevron
+                      />
+                    </Link>
+                  ) : (
+                    <div className="flex items-center justify-between gap-2 px-6 py-3 text-sm">
+                      <ExpenseSummary
+                        expense={expense}
+                        locale={locale}
+                        currency={currency}
+                      />
                     </div>
-                    <div className="flex shrink-0 items-center gap-1">
-                      <span className="font-bold tabular-nums">
-                        {formatCurrency(currency, expense.amount, locale)}
-                      </span>
-                      <ChevronRight className="h-4 w-4 text-muted-foreground" />
-                    </div>
-                  </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -99,5 +104,38 @@ export function ExpensesDialog({
         </div>
       </DialogContent>
     </Dialog>
+  )
+}
+
+function ExpenseSummary({
+  expense,
+  locale,
+  currency,
+  showChevron = false,
+}: {
+  expense: DialogExpense
+  locale: string
+  currency: Currency
+  showChevron?: boolean
+}) {
+  return (
+    <>
+      <div className="min-w-0">
+        <div className="truncate">{expense.title}</div>
+        <div className="text-xs text-muted-foreground">
+          {formatDateOnly(expense.expenseDate, locale, {
+            dateStyle: 'medium',
+          })}
+        </div>
+      </div>
+      <div className="flex shrink-0 items-center gap-1">
+        <span className="font-bold tabular-nums">
+          {formatCurrency(currency, expense.amount, locale)}
+        </span>
+        {showChevron && (
+          <ChevronRight className="h-4 w-4 text-muted-foreground" />
+        )}
+      </div>
+    </>
   )
 }

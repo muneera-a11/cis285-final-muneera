@@ -47,6 +47,10 @@
     "yourBalance": "تراز شما:"
   },
   "Groups": {
+    "closedBanner": "گروه بسته است",
+    "closeGroup": "بستن گروه",
+    "reopenGroup": "بازگشایی گروه",
+    "groupStatusError": "به‌روزرسانی وضعیت گروه ممکن نشد.",
     "myGroups": "گروه های من",
     "create": "افزودن گروه",
     "loadingRecent": "در حال بارگذاری گروه‌های اخیر…",

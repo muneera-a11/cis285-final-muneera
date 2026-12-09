@@ -49,6 +49,10 @@
     "notInvolved": "אתה לא מעורב"
   },
   "Groups": {
+    "closedBanner": "הקבוצה סגורה",
+    "closeGroup": "סגירת הקבוצה",
+    "reopenGroup": "פתיחה מחדש של הקבוצה",
+    "groupStatusError": "לא ניתן לעדכן את מצב הקבוצה.",
     "myGroups": "הקבוצות שלי",
     "create": "צור",
     "loadingRecent": "טוען קבוצות אחרונות…",

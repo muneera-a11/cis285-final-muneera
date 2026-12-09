@@ -49,6 +49,10 @@
     "notInvolved": "Não participaste"
   },
   "Groups": {
+    "closedBanner": "O grupo está fechado",
+    "closeGroup": "Fechar grupo",
+    "reopenGroup": "Reabrir grupo",
+    "groupStatusError": "Não foi possível atualizar o estado do grupo.",
     "myGroups": "Os meus grupos",
     "create": "Criar",
     "loadingRecent": "A carregar grupos recentes…",

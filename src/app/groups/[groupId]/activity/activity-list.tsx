@@ -155,6 +155,7 @@ export function ActivityList() {
                   activity={activity}
                   participant={participant}
                   dateStyle={dateStyle}
+                  isClosed={group.closedAt !== null}
                 />
               )
             })}

@@ -46,6 +46,10 @@
     "yourBalance": "Ваш баланс:"
   },
   "Groups": {
+    "closedBanner": "Групу закрито",
+    "closeGroup": "Закрити групу",
+    "reopenGroup": "Відкрити групу знову",
+    "groupStatusError": "Не вдалося оновити стан групи.",
     "myGroups": "Мої групи",
     "create": "Створити",
     "loadingRecent": "Завантаження нещодавніх груп...",

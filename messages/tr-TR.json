@@ -49,6 +49,10 @@
     "notInvolved": "Dahil değilsiniz"
   },
   "Groups": {
+    "closedBanner": "Grup kapalı",
+    "closeGroup": "Grubu kapat",
+    "reopenGroup": "Grubu yeniden aç",
+    "groupStatusError": "Grup durumu güncellenemedi.",
     "myGroups": "Gruplarım",
     "create": "Oluştur",
     "loadingRecent": "Son gruplar yükleniyor…",

@@ -49,6 +49,10 @@
     "notInvolved": "Du är inte involverad"
   },
   "Groups": {
+    "closedBanner": "Gruppen är stängd",
+    "closeGroup": "Stäng gruppen",
+    "reopenGroup": "Öppna gruppen igen",
+    "groupStatusError": "Det gick inte att uppdatera gruppens status.",
     "myGroups": "Mina grupper",
     "create": "Skapa",
     "loadingRecent": "Laddar senaste grupper…",

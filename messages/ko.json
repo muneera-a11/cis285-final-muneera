@@ -27,6 +27,10 @@
     "createFirst": "첫 지출 추가하기"
   },
   "Groups": {
+    "closedBanner": "그룹이 닫혔습니다",
+    "closeGroup": "그룹 닫기",
+    "reopenGroup": "그룹 다시 열기",
+    "groupStatusError": "그룹 상태를 업데이트할 수 없습니다.",
     "myGroups": "내 그룹",
     "create": "만들기",
     "loadingRecent": "최신 그룹 불러오는 중…",

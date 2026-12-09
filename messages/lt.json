@@ -50,6 +50,10 @@
     "notInvolved": "Jūs nedalyvaujate"
   },
   "Groups": {
+    "closedBanner": "Grupė uždaryta",
+    "closeGroup": "Uždaryti grupę",
+    "reopenGroup": "Vėl atidaryti grupę",
+    "groupStatusError": "Nepavyko atnaujinti grupės būsenos.",
     "myGroups": "Mano grupės",
     "create": "Sukurti",
     "loadingRecent": "Įkeliamos paskiausios grupės…",

@@ -174,6 +174,7 @@ export function ExpenseForm({
   categories,
   expense,
   expenseId,
+  isReadOnly = false,
   onSubmit,
   onDelete,
   runtimeFeatureFlags,
@@ -186,6 +187,7 @@ export function ExpenseForm({
    * it; when editing, `expense.id` is used instead.
    */
   expenseId?: string
+  isReadOnly?: boolean
   onSubmit: (value: ExpenseFormValues, participantId?: string) => Promise<void>
   onDelete?: (participantId?: string) => Promise<void>
   runtimeFeatureFlags: RuntimeFeatureFlags
@@ -316,6 +318,8 @@ export function ExpenseForm({
   const sendEvent = useAnalytics()
 
   const submit = async (values: ExpenseFormValues) => {
+    if (isReadOnly) return
+
     sendEvent(
       { event: expense ? 'expense: update' : 'expense: create', props: {} },
       `/groups/${group.id}/expenses`,
@@ -628,7 +632,11 @@ export function ExpenseForm({
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(submit)}>
-        <Card>
+        <Card
+          inert={isReadOnly}
+          aria-disabled={isReadOnly}
+          data-testid="expense-fields"
+        >
           <CardHeader>
             <CardTitle>
               {t(`${sExpense}.${isCreate ? 'create' : 'edit'}`)}
@@ -1458,7 +1466,7 @@ export function ExpenseForm({
         </Card>
 
         {runtimeFeatureFlags.enableExpenseDocuments && (
-          <Card className="mt-4">
+          <Card className="mt-4" inert={isReadOnly} aria-disabled={isReadOnly}>
             <CardHeader>
               <CardTitle className="flex justify-between">
                 <span>{t('attachDocuments')}</span>
@@ -1492,12 +1500,14 @@ export function ExpenseForm({
           <SubmitButton
             className="w-full sm:w-auto"
             loadingContent={t(isCreate ? 'creating' : 'saving')}
+            disabled={isReadOnly}
           >
             <Save className="w-4 h-4 mr-2" />
             {t(isCreate ? 'create' : 'save')}
           </SubmitButton>
           {!isCreate && onDelete && (
             <DeletePopup
+              disabled={isReadOnly}
               onDelete={async () => {
                 sendEvent(
                   { event: 'expense: delete', props: {} },

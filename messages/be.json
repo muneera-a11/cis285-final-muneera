@@ -32,6 +32,10 @@
     "notInvolved": "Вы не ўдзельнічаеце"
   },
   "Groups": {
+    "closedBanner": "Група закрыта",
+    "closeGroup": "Закрыць групу",
+    "reopenGroup": "Адкрыць групу зноў",
+    "groupStatusError": "Не ўдалося абнавіць стан групы.",
     "myGroups": "Мае групы",
     "create": "Стварыць",
     "loadingRecent": "Загрузка апошніх груп…",

@@ -1,4 +1,10 @@
-import { getGroupExpenses, updateExpense } from './api'
+import {
+  createExpense,
+  deleteExpense,
+  getGroupExpenses,
+  setGroupClosed,
+  updateExpense,
+} from './api'
 import { prisma } from './prisma'
 import { ExpenseFormValues } from './schemas'
 
@@ -6,8 +12,14 @@ jest.mock('./prisma', () => ({
   prisma: {
     $transaction: jest.fn(),
     activity: { create: jest.fn() },
-    expense: { findMany: jest.fn(), findUnique: jest.fn(), update: jest.fn() },
-    group: { findUnique: jest.fn() },
+    expense: {
+      create: jest.fn(),
+      delete: jest.fn(),
+      findMany: jest.fn(),
+      findUnique: jest.fn(),
+      update: jest.fn(),
+    },
+    group: { findMany: jest.fn(), findUnique: jest.fn(), update: jest.fn() },
     recurringExpenseLink: { findMany: jest.fn() },
   },
 }))
@@ -65,6 +77,9 @@ describe('getGroupExpenses', () => {
       },
     ] as never)
     jest
+      .mocked(prisma.group.findMany)
+      .mockResolvedValue([{ id: 'group-1' }] as never)
+    jest
       .mocked(prisma.$transaction)
       .mockImplementation((async (callback: (tx: unknown) => unknown) =>
         callback(transaction)) as never)
@@ -89,6 +104,67 @@ describe('getGroupExpenses', () => {
     // Reusing the id would point the existing document at the new expense
     // and take it away from the expense it was uploaded for.
     expect(documents.createMany.data[0].id).not.toBe(document.id)
+  })
+})
+
+describe('closed groups', () => {
+  beforeEach(() => jest.clearAllMocks())
+
+  it.each([
+    ['create', () => createExpense({} as ExpenseFormValues, 'group-1')],
+    [
+      'update',
+      () => updateExpense('group-1', 'expense-1', {} as ExpenseFormValues),
+    ],
+    ['delete', () => deleteExpense('group-1', 'expense-1')],
+  ] as const)(
+    'rejects expense %s when the group is closed',
+    async (_, operation) => {
+      jest.mocked(prisma.group.findUnique).mockResolvedValue({
+        id: 'group-1',
+        closedAt: new Date(),
+        participants: [],
+      } as never)
+
+      await expect(operation()).rejects.toThrow(/expenses in a closed group/)
+      expect(prisma.activity.create).not.toHaveBeenCalled()
+      expect(prisma.expense.create).not.toHaveBeenCalled()
+      expect(prisma.expense.update).not.toHaveBeenCalled()
+      expect(prisma.expense.delete).not.toHaveBeenCalled()
+    },
+  )
+
+  it('sets or clears closedAt and records a group activity when state changes', async () => {
+    const closedAt = new Date('2026-12-09T00:00:00.000Z')
+    jest
+      .mocked(prisma.group.findUnique)
+      .mockResolvedValueOnce({
+        id: 'group-1',
+        closedAt: null,
+        participants: [],
+      } as never)
+      .mockResolvedValueOnce({
+        id: 'group-1',
+        closedAt,
+        participants: [],
+      } as never)
+    jest.mocked(prisma.group.update).mockResolvedValue({
+      id: 'group-1',
+      closedAt,
+    } as never)
+
+    await setGroupClosed('group-1', true, 'participant-1')
+    await setGroupClosed('group-1', false, 'participant-1')
+
+    expect(prisma.group.update).toHaveBeenNthCalledWith(1, {
+      where: { id: 'group-1' },
+      data: { closedAt: expect.any(Date) },
+    })
+    expect(prisma.group.update).toHaveBeenNthCalledWith(2, {
+      where: { id: 'group-1' },
+      data: { closedAt: null },
+    })
+    expect(prisma.activity.create).toHaveBeenCalledTimes(2)
   })
 })
 
@@ -144,6 +220,9 @@ describe('createRecurringExpenses', () => {
       },
     ] as never)
     jest
+      .mocked(prisma.group.findMany)
+      .mockResolvedValue([{ id: 'group-1' }] as never)
+    jest
       .mocked(prisma.$transaction)
       .mockImplementation((async (callback: (tx: unknown) => unknown) =>
         callback(transaction)) as never)
@@ -152,6 +231,14 @@ describe('createRecurringExpenses', () => {
   }
 
   beforeEach(() => jest.clearAllMocks())
+
+  it('does not create recurring expenses while the group is closed', async () => {
+    jest.mocked(prisma.group.findMany).mockResolvedValue([] as never)
+
+    await getGroupExpenses('group-1')
+
+    expect(prisma.recurringExpenseLink.findMany).not.toHaveBeenCalled()
+  })
 
   it.each([null, 'NONE'])(
     'creates nothing and returns when the rule is %p',

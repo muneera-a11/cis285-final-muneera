@@ -17,6 +17,7 @@ type Props = {
   activity: Activity
   participant?: Participant
   dateStyle: DateTimeStyle
+  isClosed: boolean
 }
 
 function useSummary(activity: Activity, participantName?: string) {
@@ -52,21 +53,22 @@ export function ActivityItem({
   activity,
   participant,
   dateStyle,
+  isClosed,
 }: Props) {
   const router = useRouter()
   const locale = useLocale()
 
-  const expenseExists = activity.expense !== undefined
+  const canEditExpense = activity.expense !== undefined && !isClosed
   const summary = useSummary(activity, participant?.name)
 
   return (
     <div
       className={cn(
         'flex justify-between sm:rounded-lg px-2 sm:pr-1 sm:pl-2 py-2 text-sm hover:bg-accent gap-1 items-stretch',
-        expenseExists && 'cursor-pointer',
+        canEditExpense && 'cursor-pointer',
       )}
       onClick={() => {
-        if (expenseExists) {
+        if (canEditExpense) {
           router.push(`/groups/${groupId}/expenses/${activity.expenseId}/edit`)
         }
       }}
@@ -84,7 +86,7 @@ export function ActivityItem({
       <div className="flex-1">
         <div className="m-1">{summary}</div>
       </div>
-      {expenseExists && (
+      {canEditExpense && (
         <Button
           size="icon"
           variant="link"
